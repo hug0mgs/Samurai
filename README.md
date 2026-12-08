@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Abra `http://localhost:5173`. A base exibe o título do vídeo a partir do JSON. Para checar o build de produção localmente:
+Abra `http://localhost:5173` e selecione **Assistir** no catálogo. A página do título também pode ser aberta diretamente em `/?video=video-01`. Para checar o build de produção localmente:
 
 ```bash
 npm run build
@@ -40,12 +40,12 @@ O catálogo vive em `src/catalog/catalog.json` e usa o contrato em `src/contract
 {
   "id": "video-01",
   "title": "Vídeo de demonstração",
-  "posterUrl": null,
+  "posterUrl": "./covers/video-01.webp",
   "manifestUrl": "https://d1ci1rpp02hez1.cloudfront.net/video_01/master.m3u8"
 }
 ```
 
-`posterUrl: null` indica que a capa ainda não foi cadastrada. A [#6](https://github.com/hug0mgs/Samurai/issues/6) cria a interface do catálogo sobre esses dados. A [#7](https://github.com/hug0mgs/Samurai/issues/7) integra o player em `src/player/` com o elemento HTML `<video>` e hls.js no navegador do experimento, além da opção nativa onde disponível.
+`posterUrl: null` indica que a capa ainda não foi cadastrada. A [#6](https://github.com/hug0mgs/Samurai/issues/6) usa esses dados no catálogo e na página do título, que carrega o manifesto via HLS nativo onde disponível. A [#7](https://github.com/hug0mgs/Samurai/issues/7) integra hls.js ao player no navegador do experimento.
 
 A [#8](https://github.com/hug0mgs/Samurai/issues/8) implementa a coleta em `src/telemetry/` com o contrato `PlaybackAttempt` em `src/contracts/measurement.ts`. Os tempos são inteiros em milissegundos e `timestamp_utc` é ISO 8601 em UTC. `quality` indica a variante fixa solicitada ou fica ausente em modo Auto. Valores `null` viram campos vazios no CSV e zero indica uma medida válida. `network_profile` registra a condição configurada pelo operador. O esquema completo está em [Redes e validação](docs/redes-e-validacao.md).
 
