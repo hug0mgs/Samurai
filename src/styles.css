@@ -12,6 +12,7 @@ body {
 main {
   width: min(100% - 2rem, 48rem);
   margin: 3rem auto;
+  overflow-wrap: anywhere;
 }
 
 header p {
@@ -28,4 +29,64 @@ h1 {
 section {
   border-top: 1px solid #49616e;
   padding-top: 1rem;
+}
+
+.catalog-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 22rem));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.catalog-item {
+  border: 1px solid #49616e;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background: #172733;
+}
+
+.catalog-item img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.catalog-item-content {
+  padding: 1rem;
+}
+
+.catalog-item h3 {
+  margin: 0 0 1rem;
+}
+
+.watch-link,
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #7ce6c9;
+}
+
+.watch-link {
+  padding: 0 1rem;
+  border-radius: 0.375rem;
+  background: #7ce6c9;
+  color: #101b24;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+a:focus-visible {
+  outline: 2px solid #ecf4f3;
+  outline-offset: 3px;
+}
+
+.video-player {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
 }

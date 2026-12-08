@@ -2,7 +2,7 @@
   {
     "id": "video-01",
     "title": "Vídeo de demonstração",
-    "posterUrl": null,
+    "posterUrl": "./covers/video-01.webp",
     "manifestUrl": "https://d1ci1rpp02hez1.cloudfront.net/video_01/master.m3u8"
   }
 ]
