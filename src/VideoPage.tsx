@@ -7,8 +7,8 @@ export function VideoPage({ video }: { video: CatalogVideo | undefined }) {
   const [experiment, setExperiment] = useState(false);
 
   return (
-    <main>
-      <a className="back-link" href="?">Voltar ao catálogo</a>
+    <main className="video-page">
+      <a className="back-link" href="?">Voltar</a>
       <h1>{video ? video.title : 'Vídeo não encontrado'}</h1>
       {video ? (
         <>

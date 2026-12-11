@@ -1,8 +1,26 @@
 [
   {
+    "id": "video-03",
+    "title": "Godzilla e King Kong lutando no Rio de Janeiro",
+    "posterUrl": "./covers/godzilla.png",
+    "manifestUrl": "https://d1ci1rpp02hez1.cloudfront.net/video_04/master.m3u8"
+  },
+  {
+    "id": "video-02",
+    "title": "Hino do Paysandu",
+    "posterUrl": "./covers/paysandu.webp",
+    "manifestUrl": "https://d1ci1rpp02hez1.cloudfront.net/video_03/master.m3u8"
+  },
+  {
     "id": "video-01",
-    "title": "Vídeo de demonstração",
-    "posterUrl": "./covers/video-01.webp",
+    "title": "Pra cima, Papão!",
+    "posterUrl": "./covers/vamos_pra_cima_papao.png",
     "manifestUrl": "https://d1ci1rpp02hez1.cloudfront.net/video_01/master.m3u8"
+  },
+  {
+    "id": "video-04",
+    "title": "Salsichinhas Fofos",
+    "posterUrl": "./covers/salsichinhas.png",
+    "manifestUrl": "https://d1ci1rpp02hez1.cloudfront.net/video_06/master.m3u8"
   }
 ]

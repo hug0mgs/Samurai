@@ -7,7 +7,7 @@ export function CatalogItem({ video }: { video: CatalogVideo }) {
         <img src={video.posterUrl} alt={`Capa de ${video.title}`} />
       )}
       <div className="catalog-item-content">
-        <h3>{video.title}</h3>
+        <h3 title={video.title}>{video.title}</h3>
         <a
           className="watch-link"
           href={`?video=${encodeURIComponent(video.id)}`}
