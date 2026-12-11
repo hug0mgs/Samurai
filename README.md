@@ -1,4 +1,4 @@
-# Samurai — Laboratório de Streaming
+# Samurai - Streaming de Vídeos em Nuvem
 
 Site de vídeo sob demanda para Redes Multimídia. A turma vai abrir um catálogo por QR code. A equipe vai usar o player em modo experimento para comparar tempo de início e pausas em condições de rede controladas.
 
@@ -23,9 +23,12 @@ Abra `http://localhost:4173`. `npm run typecheck` verifica somente o TypeScript.
 ## Instrumentação e testes
 
 Na página do vídeo, abra **Modo experimento** para iniciar uma tentativa, registrar
-o perfil de rede, medir o primeiro quadro e as interrupções e exportar o CSV.
-O caminho atual instrumenta HLS nativo em modo automático; seleção fixa e hls.js
-continuam na #7. Veja o [roteiro de validação](docs/validacao-instrumentacao.md)
+o perfil de rede, escolher qualidade automática ou fixa (480p/720p), medir o primeiro
+quadro e as interrupções e exportar o CSV. O player usa hls.js quando suportado e
+HLS nativo como alternativa, com qualidade apenas automática nesse caminho.
+O carregamento só começa em **Assistir** ou **Iniciar tentativa**.
+Veja o [roteiro do player HLS](docs/validacao-player-hls.md) e o
+[roteiro de instrumentação](docs/validacao-instrumentacao.md)
 para as limitações, os cenários de revisão e o formato dos dados.
 
 Execute `npm test` para os testes de instrumentação e CSV com o executor do Node 24.
@@ -55,7 +58,7 @@ O catálogo vive em `src/catalog/catalog.json` e usa o contrato em `src/contract
 }
 ```
 
-`posterUrl: null` indica que a capa ainda não foi cadastrada. A [#6](https://github.com/hug0mgs/Samurai/issues/6) usa esses dados no catálogo e na página do título, que carrega o manifesto via HLS nativo onde disponível. A [#7](https://github.com/hug0mgs/Samurai/issues/7) integra hls.js ao player no navegador do experimento.
+`posterUrl: null` indica que a capa ainda não foi cadastrada. A [#6](https://github.com/hug0mgs/Samurai/issues/6) usa esses dados no catálogo e na página do título. A [#7](https://github.com/hug0mgs/Samurai/issues/7) trata da integração com hls.js, seleção fixa e validação do player. As sessões e o componente de reprodução ficam em `src/player/`.
 
 A [#8](https://github.com/hug0mgs/Samurai/issues/8) implementa a coleta em `src/telemetry/` com o contrato `PlaybackAttempt` em `src/contracts/measurement.ts`. Os tempos são inteiros em milissegundos e `timestamp_utc` é ISO 8601 em UTC. `quality` indica a variante fixa solicitada ou fica ausente em modo Auto. Valores `null` viram campos vazios no CSV e zero indica uma medida válida. `network_profile` registra a condição configurada pelo operador. O esquema completo está em [Redes e validação](docs/redes-e-validacao.md).
 

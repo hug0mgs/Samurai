@@ -14,14 +14,19 @@ de observação começa nesse quadro. Os resultados são inteiros em milissegund
 O callback indica envio ao compositor, com a precisão e o atraso próprios da API;
 não é uma medição física da tela.
 
-O caminho atual usa HLS nativo e registra `mode=auto`, `quality=null`.
-A variante efetiva não é exposta pelo player nativo. Seleção fixa e hls.js são
-responsabilidade da #7; não interprete este resultado como uma rodada fixa.
-Navegadores sem HLS nativo ou sem a API do primeiro quadro registram `unsupported`.
+Selecione **480p** ou **720p** antes de iniciar para registrar `mode=fixed` e a
+qualidade solicitada. O hls.js fixa o nível antes de liberar playlists e segmentos;
+se a resolução não estiver disponível, a tentativa fica `unsupported`.
+Em **Automática**, o CSV registra `mode=auto`, `quality=null`.
+O painel informa a altura do segmento em reprodução a partir de `FRAG_CHANGED`;
+confirme a entrega na aba Network conforme o [roteiro HLS](validacao-player-hls.md).
+No caminho HLS nativo, a qualidade é apenas automática, com seletor desabilitado e
+variante efetiva indisponível. Sem suporte HLS ou sem a API de primeiro quadro,
+a tentativa fica `unsupported`.
 
 ## Roteiro manual de revisão
 
-1. **Início normal:** use um navegador com HLS nativo e
+1. **Início normal:** use um navegador com suporte a hls.js ou HLS nativo e
    `requestVideoFrameCallback`. Inicie a tentativa com rede normal. Confira UUID,
    horário UTC, perfil e início. Aguarde a janela: o status deve ser `completed`.
 2. **Duas pausas:** aumente a janela, limite/bloqueie a entrega de segmentos pelo
@@ -36,7 +41,8 @@ Navegadores sem HLS nativo ou sem a API do primeiro quadro registram `unsupporte
    (ou `timeout` após 30 s sem primeiro quadro). Medidas indisponíveis são `—`.
 6. **Incompatibilidade:** em um navegador sem a API, confira `unsupported` e a
    explicação no painel, sem valores iniciais fabricados.
-7. **Tentativas consecutivas:** clique em **Nova tentativa** durante uma rodada.
+7. **Tentativas consecutivas:** durante uma rodada, **Nova tentativa** deve ficar
+   desabilitada. Cancele a rodada e clique em **Nova tentativa**.
    A anterior deve ficar `canceled`. A nova recebe outro UUID, um novo elemento de
    vídeo e contadores zerados. Eventos atrasados não adicionam linhas.
 8. **CSV:** cancele ou aguarde a rodada e exporte. Deve haver uma linha por UUID,

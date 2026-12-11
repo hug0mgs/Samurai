@@ -1,7 +1,8 @@
-import { useRef, useState } from 'react';
+import { lazy, Suspense, useRef, useState } from 'react';
 import { catalog } from './catalog/catalog';
 import { CatalogList } from './catalog/CatalogList';
-import { VideoPage } from './VideoPage';
+
+const VideoPage = lazy(() => import('./VideoPage').then(module => ({ default: module.VideoPage })));
 
 export function App() {
   const [searchOpen, setSearchOpen] = useState(false);
@@ -10,7 +11,9 @@ export function App() {
   const videoId = new URLSearchParams(window.location.search).get('video');
 
   if (videoId !== null) {
-    return <VideoPage video={catalog.find((video) => video.id === videoId)} />;
+    return <Suspense fallback={<main className="video-page"><p role="status">Carregando vídeo…</p></main>}>
+      <VideoPage video={catalog.find((video) => video.id === videoId)} />
+    </Suspense>;
   }
 
   const normalize = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR');
