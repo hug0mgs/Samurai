@@ -20,6 +20,16 @@ npm run preview
 
 Abra `http://localhost:4173`. `npm run typecheck` verifica somente o TypeScript.
 
+## Instrumentação e testes
+
+Na página do vídeo, abra **Modo experimento** para iniciar uma tentativa, registrar
+o perfil de rede, medir o primeiro quadro e as interrupções e exportar o CSV.
+O caminho atual instrumenta HLS nativo em modo automático; seleção fixa e hls.js
+continuam na #7. Veja o [roteiro de validação](docs/validacao-instrumentacao.md)
+para as limitações, os cenários de revisão e o formato dos dados.
+
+Execute `npm test` para os testes de instrumentação e CSV com o executor do Node 24.
+
 ## Arquitetura
 
 ```mermaid
