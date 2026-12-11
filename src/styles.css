@@ -15,10 +15,14 @@ main {
   overflow-wrap: anywhere;
 }
 
-header p {
+.home-header h1 {
   color: #7ce6c9;
-  font-weight: 700;
-  margin: 0;
+  margin-bottom: 0.5rem;
+}
+
+.home-header p {
+  font-size: clamp(1rem, 3vw, 1.5rem);
+  margin: 0 0 2rem;
 }
 
 h1 {
@@ -99,7 +103,15 @@ input { min-width: 0; }
 button { cursor: pointer; }
 button:disabled { cursor: default; opacity: 0.5; }
 button:focus-visible, input:focus-visible, .results-scroll:focus-visible { outline: 2px solid #7ce6c9; outline-offset: 3px; }
-.results-scroll { overflow-x: auto; }
+.results-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.results-scroll th,
+.results-scroll td {
+  overflow-wrap: normal;
+  word-break: normal;
+  white-space: nowrap;
+}
 table { border-collapse: collapse; width: 100%; }
-caption { text-align: left; margin-bottom: 0.75rem; font-weight: 700; }
 th, td { text-align: left; vertical-align: top; padding: 0.75rem; border-bottom: 1px solid #49616e; }

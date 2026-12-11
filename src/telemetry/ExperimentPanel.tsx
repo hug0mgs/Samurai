@@ -89,8 +89,7 @@ export function ExperimentPanel({ video }: { video: CatalogVideo }) {
   return (
     <section className="experiment" aria-labelledby="experiment-title">
       <h2 id="experiment-title">Modo experimento</h2>
-      <p>HLS nativo • modo automático. A variante efetiva não é informada por este player.</p>
-      <p>A janela começa no primeiro quadro. Pausas manuais e buscas não contam como interrupções por falta de dados.</p>
+      <p>Meça o tempo de início do vídeo e as interrupções para comparar diferentes condições de rede.</p>
       <div className="experiment-settings">
         <label>Perfil de rede
           <input value={networkProfile} onChange={event => setNetworkProfile(event.target.value)} maxLength={120} />
@@ -108,13 +107,11 @@ export function ExperimentPanel({ video }: { video: CatalogVideo }) {
       </div>
       <p role="status">{message}{current && ` Status: ${statuses[current.status]}.`}</p>
       <div ref={host} />
-      <p>Resultados locais desta página. Cancele a tentativa ativa antes de exportar. “—” significa medida indisponível.</p>
       <div className="results-scroll" role="region" aria-label="Resultados das tentativas" tabIndex={0}>
-        <table>
-          <caption>Tentativas de reprodução</caption>
-          <thead><tr><th>Tentativa / UTC</th><th>Modo / variante</th><th>Perfil de rede</th><th>Início (ms)</th><th>Pausas</th><th>Pausas (ms)</th><th>Janela (ms)</th><th>Status</th></tr></thead>
-          <tbody>{rows.map(attempt => <tr key={attempt.run_id}>
-            <td>{attempt.run_id}<br />{attempt.timestamp_utc}</td>
+        <table aria-label="Resultados das tentativas">
+          <thead><tr><th>Tentativa</th><th>Modo / variante</th><th>Perfil de rede</th><th>Início (ms)</th><th>Pausas</th><th>Pausas (ms)</th><th>Janela (ms)</th><th>Status</th></tr></thead>
+          <tbody>{rows.map((attempt, index) => <tr key={attempt.run_id}>
+            <td>Tentativa {String(index + 1).padStart(2, '0')}</td>
             <td>{attempt.mode} / {attempt.quality ?? 'Não informada'}</td>
             <td>{attempt.network_profile}</td><td>{attempt.startup_ms ?? '—'}</td>
             <td>{attempt.stalls_count ?? '—'}</td><td>{attempt.stalls_ms ?? '—'}</td>

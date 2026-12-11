@@ -11,9 +11,9 @@ export function App() {
 
   return (
     <main>
-      <header>
-        <p>Samurai</p>
-        <h1>Laboratório de Streaming</h1>
+      <header className="home-header">
+        <h1>Samurai</h1>
+        <p>Laboratório de Streaming</p>
       </header>
 
       <CatalogList videos={catalog} />
