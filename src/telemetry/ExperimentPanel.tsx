@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import type { CatalogVideo } from '../contracts/catalog';
-import type { PlaybackAttempt } from '../contracts/measurement';
+import type { PlaybackAttempt, PlaybackSelection } from '../contracts/measurement';
+import { createPlaybackSession, detectPlaybackEngine } from '../player/session';
+import type { DeliveredLevel, PlaybackEngine, PlaybackSession } from '../player/session';
 import { measureAttempt } from './attempt';
 import type { AttemptSnapshot } from './attempt';
 import { downloadAttempts } from './csv';
@@ -13,25 +15,25 @@ const statuses = {
 export function ExperimentPanel({ video }: { video: CatalogVideo }) {
   const host = useRef<HTMLDivElement>(null);
   const session = useRef<ReturnType<typeof measureAttempt> | null>(null);
-  const media = useRef<HTMLVideoElement | null>(null);
+  const player = useRef<PlaybackSession | null>(null);
   const mounted = useRef(true);
   const [networkProfile, setNetworkProfile] = useState('Sem limitação artificial');
   const [windowSeconds, setWindowSeconds] = useState(30);
+  const [quality, setQuality] = useState<'auto' | '480p' | '720p'>('auto');
+  const [engine, setEngine] = useState<PlaybackEngine | null>(null);
+  const [delivered, setDelivered] = useState<DeliveredLevel | null>(null);
   const [attempts, setAttempts] = useState<PlaybackAttempt[]>([]);
   const [current, setCurrent] = useState<AttemptSnapshot | null>(null);
   const [message, setMessage] = useState('Configure a rede no navegador antes de iniciar.');
 
   function releaseMedia() {
-    const element = media.current;
-    if (!element) return;
-    element.pause();
-    element.removeAttribute('src');
-    element.load();
-    media.current = null;
+    player.current?.destroy();
+    player.current = null;
   }
 
   useEffect(() => {
     mounted.current = true;
+    setEngine(detectPlaybackEngine(document.createElement('video')));
     return () => {
       mounted.current = false;
       session.current?.finish('canceled', 'Página encerrada.');
@@ -51,13 +53,20 @@ export function ExperimentPanel({ video }: { video: CatalogVideo }) {
     element.setAttribute('aria-label', video.title);
     if (video.posterUrl) element.poster = video.posterUrl;
     host.current!.replaceChildren(element);
-    media.current = element;
+    setDelivered(null);
     setMessage('Aguardando primeiro quadro…');
+    const selection: PlaybackSelection = quality === 'auto'
+      ? { mode: 'auto', quality: null }
+      : { mode: 'fixed', quality };
+    let playback: PlaybackSession | null = null;
     const measurement = measureAttempt(element, {
       videoId: video.id, networkProfile: networkProfile.trim(),
-      selection: { mode: 'auto', quality: null }, startedAt,
+      selection, startedAt,
       observationMs: windowSeconds * 1000,
-      onUpdate: setCurrent,
+      onUpdate: attempt => {
+        setCurrent(attempt);
+        if (attempt.startup_ms !== null) setMessage('Observando a reprodução…');
+      },
       onFinish: (attempt, reason) => {
         if (mounted.current) {
           setCurrent(attempt);
@@ -65,22 +74,19 @@ export function ExperimentPanel({ video }: { video: CatalogVideo }) {
           setMessage(reason);
         }
         // Detach measurement listeners before pausing; late events cannot add rows.
-        element.pause();
+        element.controls = false;
+        playback?.destroy();
       },
     });
     session.current = measurement;
     if (!measurement.arm()) return;
-    if (!element.canPlayType('application/vnd.apple.mpegurl')) {
-      measurement.finish('unsupported', 'HLS nativo indisponível. A integração com hls.js é tratada na issue #7.');
-      return;
-    }
-    try {
-      element.src = video.manifestUrl;
-      element.load();
-      void element.play().catch(() => measurement.finish('error', 'Não foi possível iniciar a reprodução.'));
-    } catch {
-      measurement.finish('error', 'Falha ao carregar a mídia.');
-    }
+    playback = createPlaybackSession(element, {
+      manifestUrl: video.manifestUrl, selection,
+      onError: (status, reason) => measurement.finish(status, reason),
+      onLevel: setDelivered,
+    });
+    player.current = playback;
+    playback.start();
   }
 
   const recording = current?.status === 'recording';
@@ -88,9 +94,16 @@ export function ExperimentPanel({ video }: { video: CatalogVideo }) {
 
   return (
     <section className="experiment" aria-labelledby="experiment-title">
-      <h2 id="experiment-title">Modo experimento</h2>
+      <h1 id="experiment-title">Modo experimento</h1>
       <p>Meça o tempo de início do vídeo e as interrupções para comparar diferentes condições de rede.</p>
       <div className="experiment-settings">
+        <label>Qualidade
+          <select value={quality} disabled={engine !== 'hls' || recording} onChange={event => setQuality(event.target.value as typeof quality)}>
+            <option value="auto">Automática</option>
+            <option value="480p">480p</option>
+            <option value="720p">720p</option>
+          </select>
+        </label>
         <label>Perfil de rede
           <input value={networkProfile} onChange={event => setNetworkProfile(event.target.value)} maxLength={120} />
         </label>
@@ -99,13 +112,15 @@ export function ExperimentPanel({ video }: { video: CatalogVideo }) {
         </label>
       </div>
       <div className="experiment-actions">
-        <button onClick={start} disabled={!networkProfile.trim() || !Number.isInteger(windowSeconds) || windowSeconds < 1 || windowSeconds > 3600}>
+        <button className="experiment-start" onClick={start} disabled={recording || engine === null || !networkProfile.trim() || !Number.isInteger(windowSeconds) || windowSeconds < 1 || windowSeconds > 3600}>
           {current ? 'Nova tentativa' : 'Iniciar tentativa'}
         </button>
         <button disabled={!recording} onClick={() => session.current?.finish('canceled', 'Tentativa cancelada pelo operador.')}>Cancelar tentativa</button>
         <button disabled={attempts.length === 0 || recording} onClick={() => downloadAttempts(attempts)}>Exportar CSV</button>
       </div>
       <p role="status">{message}{current && ` Status: ${statuses[current.status]}.`}</p>
+      {engine === 'native' && <p>Neste navegador, a qualidade é automática e a variante efetiva não é informada.</p>}
+      {delivered && <p>Qualidade observada na reprodução: {delivered.height}p.</p>}
       <div ref={host} />
       <div className="results-scroll" role="region" aria-label="Resultados das tentativas" tabIndex={0}>
         <table aria-label="Resultados das tentativas">

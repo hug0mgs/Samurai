@@ -16,6 +16,7 @@
     "preview": "vite preview --strictPort"
   },
   "dependencies": {
+    "hls.js": "1.7.5",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
