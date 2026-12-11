@@ -11,6 +11,7 @@
   "scripts": {
     "dev": "vite --strictPort",
     "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs",
     "build": "npm run typecheck && vite build",
     "preview": "vite preview --strictPort"
   },
