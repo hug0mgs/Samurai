@@ -111,7 +111,6 @@ export function ExperimentPanel({ video }: { video: PlayableCatalogVideo }) {
       </div>}
       <div className="experiment-intro">
         <h2 id="experiment-heading">Laboratório de Streaming</h2>
-        {video.description && <p>{video.description}</p>}
       </div>
       <div className="experiment-settings">
         <label>Qualidade

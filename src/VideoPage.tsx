@@ -3,17 +3,26 @@ import type { CatalogVideo } from './contracts/catalog';
 import { isPlayableVideo } from './contracts/catalog';
 import { ExperimentPanel } from './telemetry/ExperimentPanel';
 import { VideoPlayer } from './player/VideoPlayer';
+import { ThemeToggle } from './components/ThemeToggle';
+import type { Theme } from './components/ThemeToggle';
 
-export function VideoPage({ video }: { video: CatalogVideo | undefined }) {
+export function VideoPage({ video, theme, onToggleTheme }: {
+  video: CatalogVideo | undefined;
+  theme: Theme;
+  onToggleTheme: () => void;
+}) {
   const [experiment, setExperiment] = useState(false);
 
   return (
     <>
-    <header className="site-header">
+    <header className="site-header video-header">
       <a className="brand" href="?">Samurai</a>
-      <a className="back-link" href="?">← Voltar ao catálogo</a>
+      <ThemeToggle theme={theme} onToggle={onToggleTheme} />
     </header>
     <main className="video-page">
+      <nav aria-label="Retorno ao catálogo">
+        <a className="back-link" href="?"><span aria-hidden="true">←</span> Voltar</a>
+      </nav>
       <h1>{video ? video.title : 'Vídeo não encontrado'}</h1>
       {video && isPlayableVideo(video) ? (
         <>
