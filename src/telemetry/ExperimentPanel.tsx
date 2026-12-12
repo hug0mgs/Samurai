@@ -12,6 +12,12 @@ const statuses = {
   unsupported: 'Incompatível', timeout: 'Tempo limite',
 };
 
+const seconds = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 });
+
+function displayTime(milliseconds: number | null | undefined) {
+  return milliseconds == null ? '—' : `${seconds.format(milliseconds / 1000)} s`;
+}
+
 export function ExperimentPanel({ video }: { video: CatalogVideo }) {
   const host = useRef<HTMLDivElement>(null);
   const session = useRef<ReturnType<typeof measureAttempt> | null>(null);
@@ -93,9 +99,11 @@ export function ExperimentPanel({ video }: { video: CatalogVideo }) {
   const rows = recording ? [...attempts, current] : attempts;
 
   return (
-    <section className="experiment" aria-labelledby="experiment-title">
-      <h1 id="experiment-title">Modo experimento</h1>
-      <p>Meça o tempo de início do vídeo e as interrupções para comparar diferentes condições de rede.</p>
+    <section className="experiment" aria-label="Modo experimento">
+      <div className="experiment-media">
+        {!current && video.posterUrl && <img src={video.posterUrl} alt="" className="video-player" />}
+        <div ref={host} />
+      </div>
       <div className="experiment-settings">
         <label>Qualidade
           <select value={quality} disabled={engine !== 'hls' || recording} onChange={event => setQuality(event.target.value as typeof quality)}>
@@ -104,24 +112,31 @@ export function ExperimentPanel({ video }: { video: CatalogVideo }) {
             <option value="720p">720p</option>
           </select>
         </label>
-        <label>Perfil de rede
+        <label>Perfil registrado
           <input value={networkProfile} onChange={event => setNetworkProfile(event.target.value)} maxLength={120} />
         </label>
         <label>Janela de observação (s)
           <input type="number" min={1} max={3600} value={windowSeconds} onChange={event => setWindowSeconds(Number(event.target.value))} />
         </label>
-      </div>
       <div className="experiment-actions">
         <button className="experiment-start" onClick={start} disabled={recording || engine === null || !networkProfile.trim() || !Number.isInteger(windowSeconds) || windowSeconds < 1 || windowSeconds > 3600}>
           {current ? 'Nova tentativa' : 'Iniciar tentativa'}
         </button>
         <button disabled={!recording} onClick={() => session.current?.finish('canceled', 'Tentativa cancelada pelo operador.')}>Cancelar tentativa</button>
-        <button disabled={attempts.length === 0 || recording} onClick={() => downloadAttempts(attempts)}>Exportar CSV</button>
       </div>
-      <p role="status">{message}{current && ` Status: ${statuses[current.status]}.`}</p>
+      </div>
+      <p className="experiment-status" role="status">{message}{current && ` Status: ${statuses[current.status]}.`}</p>
+      <dl className="experiment-metrics">
+        <div><dt>Tempo até o primeiro quadro</dt><dd>{displayTime(current?.startup_ms)}</dd></div>
+        <div><dt>Pausas por falta de dados</dt><dd>{current?.stalls_count ?? '—'}</dd></div>
+        <div><dt>Tempo em pausas</dt><dd>{displayTime(current?.stalls_ms)}</dd></div>
+      </dl>
       {engine === 'native' && <p>Neste navegador, a qualidade é automática e a variante efetiva não é informada.</p>}
       {delivered && <p>Qualidade observada na reprodução: {delivered.height}p.</p>}
-      <div ref={host} />
+      <div className="experiment-history">
+        <h2>Histórico de tentativas</h2>
+        <button disabled={attempts.length === 0 || recording} onClick={() => downloadAttempts(attempts)}>Exportar CSV</button>
+      </div>
       <div className="results-scroll" role="region" aria-label="Resultados das tentativas" tabIndex={0}>
         <table aria-label="Resultados das tentativas">
           <thead><tr><th>Tentativa</th><th>Modo / variante</th><th>Perfil de rede</th><th>Início (ms)</th><th>Pausas</th><th>Pausas (ms)</th><th>Janela (ms)</th><th>Status</th></tr></thead>

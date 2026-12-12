@@ -3,19 +3,10 @@ import type { CatalogVideo } from '../contracts/catalog';
 export function CatalogItem({ video }: { video: CatalogVideo }) {
   return (
     <li className="catalog-item">
-      {video.posterUrl && (
-        <img src={video.posterUrl} alt={`Capa de ${video.title}`} />
-      )}
-      <div className="catalog-item-content">
-        <h3 title={video.title}>{video.title}</h3>
-        <a
-          className="watch-link"
-          href={`?video=${encodeURIComponent(video.id)}`}
-          aria-label={`Assistir a ${video.title}`}
-        >
-          Assistir
-        </a>
-      </div>
+      <a href={`?video=${encodeURIComponent(video.id)}`} aria-label={`Assistir a ${video.title}`}>
+        {video.posterUrl && <img src={video.posterUrl} alt="" width={960} height={540} decoding="async" />}
+        <h3>{video.title}</h3>
+      </a>
     </li>
   );
 }

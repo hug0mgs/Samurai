@@ -7,19 +7,27 @@ export function VideoPage({ video }: { video: CatalogVideo | undefined }) {
   const [experiment, setExperiment] = useState(false);
 
   return (
+    <>
+    <header className="site-header">
+      <a className="brand" href="?">Laboratório de Streaming</a>
+      <a className="back-link" href="?">← Voltar ao catálogo</a>
+    </header>
     <main className="video-page">
-      <a className="back-link" href="?">Voltar</a>
-      {!experiment && <h1>{video ? video.title : 'Vídeo não encontrado'}</h1>}
+      <h1>{video ? video.title : 'Vídeo não encontrado'}</h1>
       {video ? (
         <>
-          {!experiment && <VideoPlayer key={video.id} video={video} />}
-          {experiment ? <ExperimentPanel key={video.id} video={video} /> : (
-            <p><button onClick={() => setExperiment(true)}>Abrir modo experimento</button></p>
-          )}
+          <div className="view-switch" role="group" aria-label="Modo de reprodução">
+            <button aria-pressed={!experiment} onClick={() => setExperiment(false)}>Assistir</button>
+            <button aria-pressed={experiment} onClick={() => setExperiment(true)}>Modo experimento</button>
+          </div>
+          {experiment
+            ? <ExperimentPanel key={video.id} video={video} />
+            : <VideoPlayer key={video.id} video={video} />}
         </>
       ) : (
         <p>O título solicitado não está disponível no catálogo.</p>
       )}
     </main>
+    </>
   );
 }

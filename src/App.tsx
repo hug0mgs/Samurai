@@ -27,13 +27,9 @@ export function App() {
   }
 
   return (
-    <main>
-      <header className={`home-header${searchOpen ? ' search-open' : ''}`}>
-        <img className="home-logo" src="./samurai-logo.png" alt="" width={2048} height={2048} />
-        <div className="home-brand">
-          <h1>Samurai</h1>
-          <p><span className="home-subtitle-line">Streaming de Vídeos</span>{' '}<span className="home-subtitle-ending">em Nuvem</span></p>
-        </div>
+    <>
+      <header className="site-header">
+        <a className="brand" href="?">Laboratório de Streaming</a>
         <form id="catalog-search" className={`catalog-search${searchOpen ? ' is-open' : ''}`} role="search" onSubmit={event => event.preventDefault()}>
           {searchOpen && <input
             id="video-search"
@@ -63,7 +59,15 @@ export function App() {
         </form>
       </header>
 
-      <CatalogList videos={videos} />
-    </main>
+      <main className="home">
+        <section className="forest-hero" aria-labelledby="home-heading">
+          <h1 id="home-heading">Por dentro da floresta</h1>
+          {videos[0] && <a className="watch-link" href={`?video=${encodeURIComponent(videos[0].id)}`}>
+            <span aria-hidden="true">▶</span> Assistir
+          </a>}
+        </section>
+        <CatalogList videos={videos} />
+      </main>
+    </>
   );
 }
