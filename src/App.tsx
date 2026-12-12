@@ -8,9 +8,8 @@ import type { Theme } from './components/ThemeToggle';
 const VideoPage = lazy(() => import('./VideoPage').then(module => ({ default: module.VideoPage })));
 
 export function App() {
-  const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
-  const searchButton = useRef<HTMLButtonElement>(null);
+  const searchInput = useRef<HTMLInputElement>(null);
   const [theme, setTheme] = useState<Theme>(() => document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
   const videoId = new URLSearchParams(window.location.search).get('video');
 
@@ -36,12 +35,6 @@ export function App() {
     videos: collection.videos.filter(video => normalize(video.title).includes(search)),
   })).filter(collection => !search || collection.videos.length > 0);
 
-  function closeSearch() {
-    setSearchOpen(false);
-    setQuery('');
-    searchButton.current?.focus();
-  }
-
   return (
     <>
       <header className="site-header">
@@ -51,26 +44,25 @@ export function App() {
           <a href="#catalog-heading">Coleções</a>
         </nav>
         <div className="header-actions">
-          <form id="catalog-search" className={`catalog-search${searchOpen ? ' is-open' : ''}`} role="search" onSubmit={event => event.preventDefault()}>
-            {searchOpen && <input
+          <form id="catalog-search" className="catalog-search" role="search" onSubmit={event => {
+            event.preventDefault();
+            searchInput.current?.focus();
+          }}>
+            <input
               id="video-search"
+              ref={searchInput}
               type="search"
               aria-label="Pesquisar vídeos pelo nome"
               placeholder="Digite o nome do vídeo"
               value={query}
-              autoFocus
               onChange={event => setQuery(event.target.value)}
-              onKeyDown={event => { if (event.key === 'Escape') closeSearch(); }}
-            />}
+              onKeyDown={event => { if (event.key === 'Escape') setQuery(''); }}
+            />
             <button
               className="search-toggle"
-              ref={searchButton}
-              type="button"
-              aria-label={searchOpen ? 'Fechar pesquisa' : 'Pesquisar vídeos'}
-              title={searchOpen ? 'Fechar pesquisa' : 'Pesquisar vídeos'}
-              aria-expanded={searchOpen}
-              aria-controls="catalog-search"
-              onClick={() => searchOpen ? closeSearch() : setSearchOpen(true)}
+              type="submit"
+              aria-label="Pesquisar vídeos"
+              title="Pesquisar vídeos"
             >
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                 <circle cx="10.5" cy="10.5" r="6.5" />
