@@ -1,13 +1,15 @@
-import type { CatalogVideo } from '../contracts/catalog';
+import type { CatalogCollection } from '../contracts/catalog';
 import { CatalogItem } from './CatalogItem';
 
-export function CatalogList({ videos }: { videos: readonly CatalogVideo[] }) {
+export function CatalogList({ collection }: { collection: CatalogCollection }) {
+  const headingId = `collection-${collection.id}`;
   return (
-    <section aria-labelledby="catalog-heading">
-      <h2 id="catalog-heading">Catálogo</h2>
-      {videos.length === 0 && <p>Nenhum vídeo encontrado.</p>}
+    <section className="catalog-collection" aria-labelledby={headingId}>
+      <div className="catalog-heading">
+        <h3 id={headingId} tabIndex={-1}>{collection.title}</h3>
+      </div>
       <ul className="catalog-list">
-        {videos.map((video) => (
+        {collection.videos.map((video) => (
           <CatalogItem key={video.id} video={video} />
         ))}
       </ul>

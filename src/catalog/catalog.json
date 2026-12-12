@@ -1,26 +1,74 @@
 [
   {
-    "id": "video-03",
-    "title": "Amazônia vista do alto",
-    "posterUrl": "./covers/v6-floresta.webp",
-    "manifestUrl": "https://d1ci1rpp02hez1.cloudfront.net/video_04/master.m3u8"
+    "id": "amazonia",
+    "title": "Amazônia",
+    "videos": [
+      {
+        "id": "amazonia-vista-do-alto",
+        "legacyId": "video-03",
+        "title": "Amazônia vista do alto",
+        "description": "Um timelapse de satélite acompanha as mudanças na floresta amazônica ao longo de décadas.",
+        "posterUrl": "./covers/v6-floresta.webp",
+        "manifestUrl": "https://d1ci1rpp02hez1.cloudfront.net/video_08/master.m3u8"
+      },
+      {
+        "id": "por-dentro-do-dossel",
+        "legacyId": "video-02",
+        "title": "Por dentro do dossel",
+        "description": "Uma viagem em 3D pela copa da floresta amazônica, reconstruída com medições a laser.",
+        "posterUrl": "./covers/v6-dossel.webp",
+        "manifestUrl": "https://d1ci1rpp02hez1.cloudfront.net/video_07/master.m3u8"
+      },
+      {
+        "id": "os-caminhos-do-rio-amazonas",
+        "legacyId": "video-01",
+        "title": "Os caminhos do rio Amazonas",
+        "description": "Uma vista de satélite revela as curvas do Amazonas e os encontros com seus afluentes.",
+        "posterUrl": "./covers/v6-igarape.webp",
+        "manifestUrl": "https://d1ci1rpp02hez1.cloudfront.net/video_09/master.m3u8"
+      },
+      {
+        "id": "chuva-sobre-as-folhas",
+        "legacyId": "video-04",
+        "title": "Chuva sobre as folhas",
+        "description": "Gotas de chuva em câmera lenta revelam o movimento da água sobre uma folha.",
+        "posterUrl": "./covers/v6-folhas.webp",
+        "manifestUrl": "https://d1ci1rpp02hez1.cloudfront.net/video_10/master.m3u8"
+      }
+    ]
   },
   {
-    "id": "video-02",
-    "title": "Por dentro do dossel",
-    "posterUrl": "./covers/v6-dossel.webp",
-    "manifestUrl": "https://d1ci1rpp02hez1.cloudfront.net/video_03/master.m3u8"
-  },
-  {
-    "id": "video-01",
-    "title": "Os caminhos do rio Amazonas",
-    "posterUrl": "./covers/v6-igarape.webp",
-    "manifestUrl": "https://d1ci1rpp02hez1.cloudfront.net/video_01/master.m3u8"
-  },
-  {
-    "id": "video-04",
-    "title": "Chuva sobre as folhas",
-    "posterUrl": "./covers/v6-folhas.webp",
-    "manifestUrl": "https://d1ci1rpp02hez1.cloudfront.net/video_06/master.m3u8"
+    "id": "ciencia-e-tecnologia",
+    "title": "Ciência e tecnologia",
+    "videos": [
+      {
+        "id": "lancamento-da-artemis-ii",
+        "title": "Lançamento da Artemis II",
+        "description": "Acompanhe a decolagem do foguete que levou astronautas em uma missão ao redor da Lua.",
+        "posterUrl": "./covers/lancamento-da-artemis-ii.jpg",
+        "manifestUrl": null
+      },
+      {
+        "id": "pouso-do-perseverance-em-marte",
+        "title": "Pouso do Perseverance em Marte",
+        "description": "Veja a descida e o pouso do rover, registrados pelas câmeras da própria missão.",
+        "posterUrl": "./covers/pouso-do-perseverance-em-marte.jpg",
+        "manifestUrl": null
+      },
+      {
+        "id": "como-o-james-webb-abre-o-painel-solar",
+        "title": "Como o James Webb abre o painel solar",
+        "description": "Um teste em solo mostra a abertura do painel que fornece energia ao telescópio espacial.",
+        "posterUrl": "./covers/como-o-james-webb-abre-o-painel-solar.jpg",
+        "manifestUrl": null
+      },
+      {
+        "id": "tres-erupcoes-solares",
+        "title": "Três erupções solares",
+        "description": "O Observatório de Dinâmica Solar registra três erupções em imagens de luz ultravioleta.",
+        "posterUrl": "./covers/tres-erupcoes-solares.jpg",
+        "manifestUrl": null
+      }
+    ]
   }
 ]

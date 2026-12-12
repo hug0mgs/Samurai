@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import type { CatalogVideo } from '../contracts/catalog';
+import type { PlayableCatalogVideo } from '../contracts/catalog';
 import type { PlaybackAttempt, PlaybackSelection } from '../contracts/measurement';
 import { createPlaybackSession, detectPlaybackEngine } from '../player/session';
 import type { DeliveredLevel, PlaybackEngine, PlaybackSession } from '../player/session';
@@ -18,7 +18,7 @@ function displayTime(milliseconds: number | null | undefined) {
   return milliseconds == null ? '—' : `${seconds.format(milliseconds / 1000)} s`;
 }
 
-export function ExperimentPanel({ video }: { video: CatalogVideo }) {
+export function ExperimentPanel({ video }: { video: PlayableCatalogVideo }) {
   const host = useRef<HTMLDivElement>(null);
   const session = useRef<ReturnType<typeof measureAttempt> | null>(null);
   const player = useRef<PlaybackSession | null>(null);
@@ -96,13 +96,22 @@ export function ExperimentPanel({ video }: { video: CatalogVideo }) {
   }
 
   const recording = current?.status === 'recording';
+  const failed = current?.status === 'error' || current?.status === 'unsupported' || current?.status === 'timeout';
   const rows = recording ? [...attempts, current] : attempts;
 
   return (
-    <section className="experiment" aria-label="Modo experimento">
+    <section className="experiment" aria-labelledby="experiment-heading">
       <div className="experiment-media">
         {!current && video.posterUrl && <img src={video.posterUrl} alt="" className="video-player" />}
         <div ref={host} />
+      </div>
+      {failed && <div className="playback-error" role="alert">
+        <strong>A tentativa não pôde ser concluída</strong>
+        <p>{message}</p>
+      </div>}
+      <div className="experiment-intro">
+        <h2 id="experiment-heading">Laboratório de Streaming</h2>
+        {video.description && <p>{video.description}</p>}
       </div>
       <div className="experiment-settings">
         <label>Qualidade
@@ -125,7 +134,7 @@ export function ExperimentPanel({ video }: { video: CatalogVideo }) {
         <button disabled={!recording} onClick={() => session.current?.finish('canceled', 'Tentativa cancelada pelo operador.')}>Cancelar tentativa</button>
       </div>
       </div>
-      <p className="experiment-status" role="status">{message}{current && ` Status: ${statuses[current.status]}.`}</p>
+      {!failed && <p className="experiment-status" role="status">{message}{current && ` Status: ${statuses[current.status]}.`}</p>}
       <dl className="experiment-metrics">
         <div><dt>Tempo até o primeiro quadro</dt><dd>{displayTime(current?.startup_ms)}</dd></div>
         <div><dt>Pausas por falta de dados</dt><dd>{current?.stalls_count ?? '—'}</dd></div>

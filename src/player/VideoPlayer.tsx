@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import type { CatalogVideo } from '../contracts/catalog';
+import type { PlayableCatalogVideo } from '../contracts/catalog';
 import { createPlaybackSession } from './session';
 import type { PlaybackSession } from './session';
 
-export function VideoPlayer({ video }: { video: CatalogVideo }) {
+export function VideoPlayer({ video }: { video: PlayableCatalogVideo }) {
   const element = useRef<HTMLVideoElement>(null);
   const session = useRef<PlaybackSession | null>(null);
   const [active, setActive] = useState(false);
@@ -53,6 +53,9 @@ export function VideoPlayer({ video }: { video: CatalogVideo }) {
         </svg>
       </button>}
     </div>
-    {message && <p role="status">{message}</p>}
+    {message && <div className="playback-error" role="alert">
+      <strong>Não foi possível reproduzir o vídeo</strong>
+      <p>{message}</p>
+    </div>}
   </>;
 }

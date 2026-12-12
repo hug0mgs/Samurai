@@ -1,6 +1,7 @@
 import { lazy, Suspense, useRef, useState } from 'react';
-import { catalog } from './catalog/catalog';
+import { catalog, findVideo } from './catalog/catalog';
 import { CatalogList } from './catalog/CatalogList';
+import { FeaturedCollections } from './catalog/FeaturedCollections';
 
 const VideoPage = lazy(() => import('./VideoPage').then(module => ({ default: module.VideoPage })));
 
@@ -12,13 +13,16 @@ export function App() {
 
   if (videoId !== null) {
     return <Suspense fallback={<main className="video-page"><p role="status">Carregando vídeo…</p></main>}>
-      <VideoPage video={catalog.find((video) => video.id === videoId)} />
+      <VideoPage video={findVideo(videoId)} />
     </Suspense>;
   }
 
   const normalize = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR');
   const search = normalize(query.trim());
-  const videos = catalog.filter(video => normalize(video.title).includes(search));
+  const collections = catalog.map(collection => ({
+    ...collection,
+    videos: collection.videos.filter(video => normalize(video.title).includes(search)),
+  })).filter(collection => !search || collection.videos.length > 0);
 
   function closeSearch() {
     setSearchOpen(false);
@@ -29,7 +33,11 @@ export function App() {
   return (
     <>
       <header className="site-header">
-        <a className="brand" href="?">Laboratório de Streaming</a>
+        <a className="brand" href="?">Samurai</a>
+        <nav className="site-nav" aria-label="Navegação principal">
+          <a href="?" aria-current="page">Início</a>
+          <a href="#catalog-heading">Coleções</a>
+        </nav>
         <form id="catalog-search" className={`catalog-search${searchOpen ? ' is-open' : ''}`} role="search" onSubmit={event => event.preventDefault()}>
           {searchOpen && <input
             id="video-search"
@@ -60,13 +68,14 @@ export function App() {
       </header>
 
       <main className="home">
-        <section className="forest-hero" aria-labelledby="home-heading">
-          <h1 id="home-heading">Por dentro da floresta</h1>
-          {videos[0] && <a className="watch-link" href={`?video=${encodeURIComponent(videos[0].id)}`}>
-            <span aria-hidden="true">▶</span> Assistir
-          </a>}
+        {!search && <FeaturedCollections collections={catalog} />}
+        <section className="catalog-section" aria-labelledby="catalog-heading">
+          <h2 id="catalog-heading" className="eyebrow">{search ? 'Resultados da busca' : 'Coleções'}</h2>
+          {collections.length === 0 && <p role="status">Nenhum vídeo encontrado.</p>}
+          {collections.map(collection => (
+            <CatalogList key={collection.id} collection={collection} />
+          ))}
         </section>
-        <CatalogList videos={videos} />
       </main>
     </>
   );
