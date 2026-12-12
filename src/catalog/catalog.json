@@ -70,5 +70,35 @@
         "manifestUrl": null
       }
     ]
+  },
+  {
+    "id": "videos-variados",
+    "title": "Vídeos Variados",
+    "videos": [
+      {
+        "id": "kingkong-godzilla",
+        "title": "Godzilla e King Kong lutando no Rio de Janeiro",
+        "posterUrl": "./covers/godzilla.png",
+        "manifestUrl": "https://d1ci1rpp02hez1.cloudfront.net/video_04/master.m3u8"
+      },
+      {
+        "id": "hino-do-paysandu",
+        "title": "Hino do Paysandu",
+        "posterUrl": "./covers/paysandu.webp",
+        "manifestUrl": "https://d1ci1rpp02hez1.cloudfront.net/video_03/master.m3u8"
+      },
+      {
+        "id": "pra-cima-papao",
+        "title": "Pra cima, Papão!",
+        "posterUrl": "./covers/vamos_pra_cima_papao.png",
+        "manifestUrl": "https://d1ci1rpp02hez1.cloudfront.net/video_01/master.m3u8"
+      },
+      {
+        "id": "salsichinhas-fofos",
+        "title": "Salsichinhas Fofos",
+        "posterUrl": "./covers/salsichinhas.png",
+        "manifestUrl": "https://d1ci1rpp02hez1.cloudfront.net/video_06/master.m3u8"
+      }
+    ]
   }
 ]

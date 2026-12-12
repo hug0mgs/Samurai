@@ -2,10 +2,11 @@ import { useState } from 'react';
 import { isPlayableVideo, type CatalogCollection } from '../contracts/catalog';
 
 export function FeaturedCollections({ collections }: { collections: readonly CatalogCollection[] }) {
-  const slides = collections.flatMap(collection => {
-    const video = collection.id === 'amazonia'
-      ? collection.videos.find(item => item.id === 'amazonia-vista-do-alto') ?? collection.videos[0]
-      : collection.videos[0];
+  const slides = collections.filter(collection => collection.id !== 'videos-variados').flatMap(collection => {
+    const featuredId = collection.id === 'amazonia'
+      ? 'amazonia-vista-do-alto'
+      : undefined;
+    const video = collection.videos.find(item => item.id === featuredId) ?? collection.videos[0];
     return video ? [{ collection, video }] : [];
   });
   const count = slides.length;
