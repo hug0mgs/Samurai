@@ -1,26 +1,104 @@
 [
   {
-    "id": "video-03",
-    "title": "Godzilla e King Kong lutando no Rio de Janeiro",
-    "posterUrl": "./covers/godzilla.png",
-    "manifestUrl": "https://d1ci1rpp02hez1.cloudfront.net/video_04/master.m3u8"
+    "id": "amazonia",
+    "title": "Amazônia",
+    "videos": [
+      {
+        "id": "amazonia-vista-do-alto",
+        "legacyId": "video-03",
+        "title": "Amazônia vista do alto",
+        "description": "Um timelapse revela décadas de mudanças na Amazônia.",
+        "posterUrl": "./covers/v6-floresta.webp",
+        "manifestUrl": "https://d1ci1rpp02hez1.cloudfront.net/video_08/master.m3u8"
+      },
+      {
+        "id": "por-dentro-do-dossel",
+        "legacyId": "video-02",
+        "title": "Por dentro do dossel",
+        "description": "Explore em 3D a copa da floresta, reconstruída com laser.",
+        "posterUrl": "./covers/v6-dossel.webp",
+        "manifestUrl": "https://d1ci1rpp02hez1.cloudfront.net/video_07/master.m3u8"
+      },
+      {
+        "id": "os-caminhos-do-rio-amazonas",
+        "legacyId": "video-01",
+        "title": "Os caminhos do rio Amazonas",
+        "description": "Veja do espaço as curvas do Amazonas e seus afluentes.",
+        "posterUrl": "./covers/v6-igarape.webp",
+        "manifestUrl": "https://d1ci1rpp02hez1.cloudfront.net/video_09/master.m3u8"
+      },
+      {
+        "id": "chuva-sobre-as-folhas",
+        "legacyId": "video-04",
+        "title": "Chuva sobre as folhas",
+        "description": "Gotas de chuva sobre uma folha em câmera lenta.",
+        "posterUrl": "./covers/v6-folhas.webp",
+        "manifestUrl": "https://d1ci1rpp02hez1.cloudfront.net/video_10/master.m3u8"
+      }
+    ]
   },
   {
-    "id": "video-02",
-    "title": "Hino do Paysandu",
-    "posterUrl": "./covers/paysandu.webp",
-    "manifestUrl": "https://d1ci1rpp02hez1.cloudfront.net/video_03/master.m3u8"
+    "id": "ciencia-e-tecnologia",
+    "title": "Ciência e tecnologia",
+    "videos": [
+      {
+        "id": "lancamento-da-artemis-ii",
+        "title": "Lançamento da Artemis II",
+        "description": "A decolagem da Artemis II em uma missão ao redor da Lua.",
+        "posterUrl": "./covers/lancamento-da-artemis-ii.jpg",
+        "manifestUrl": "https://d1ci1rpp02hez1.cloudfront.net/video_11/master.m3u8"
+      },
+      {
+        "id": "pouso-do-perseverance-em-marte",
+        "title": "Pouso do Perseverance em Marte",
+        "description": "A descida e o pouso do rover pelas câmeras da missão.",
+        "posterUrl": "./covers/pouso-do-perseverance-em-marte.jpg",
+        "manifestUrl": "https://d1ci1rpp02hez1.cloudfront.net/video_12/master.m3u8"
+      },
+      {
+        "id": "como-o-james-webb-abre-o-painel-solar",
+        "title": "Como o James Webb abre o painel solar",
+        "description": "Um teste de abertura do painel solar do telescópio.",
+        "posterUrl": "./covers/como-o-james-webb-abre-o-painel-solar.jpg",
+        "manifestUrl": "https://d1ci1rpp02hez1.cloudfront.net/video_13/master.m3u8"
+      },
+      {
+        "id": "tres-erupcoes-solares",
+        "title": "Três erupções solares",
+        "description": "Três erupções solares registradas em luz ultravioleta.",
+        "posterUrl": "./covers/tres-erupcoes-solares.jpg",
+        "manifestUrl": "https://d1ci1rpp02hez1.cloudfront.net/video_14/master.m3u8"
+      }
+    ]
   },
   {
-    "id": "video-01",
-    "title": "Pra cima, Papão!",
-    "posterUrl": "./covers/vamos_pra_cima_papao.png",
-    "manifestUrl": "https://d1ci1rpp02hez1.cloudfront.net/video_01/master.m3u8"
-  },
-  {
-    "id": "video-04",
-    "title": "Salsichinhas Fofos",
-    "posterUrl": "./covers/salsichinhas.png",
-    "manifestUrl": "https://d1ci1rpp02hez1.cloudfront.net/video_06/master.m3u8"
+    "id": "videos-variados",
+    "title": "Vídeos Variados",
+    "videos": [
+      {
+        "id": "kingkong-godzilla",
+        "title": "Godzilla e King Kong lutando no Rio de Janeiro",
+        "posterUrl": "./covers/godzilla.png",
+        "manifestUrl": "https://d1ci1rpp02hez1.cloudfront.net/video_04/master.m3u8"
+      },
+      {
+        "id": "hino-do-paysandu",
+        "title": "Hino do Paysandu",
+        "posterUrl": "./covers/paysandu.webp",
+        "manifestUrl": "https://d1ci1rpp02hez1.cloudfront.net/video_03/master.m3u8"
+      },
+      {
+        "id": "pra-cima-papao",
+        "title": "Pra cima, Papão!",
+        "posterUrl": "./covers/vamos_pra_cima_papao.png",
+        "manifestUrl": "https://d1ci1rpp02hez1.cloudfront.net/video_01/master.m3u8"
+      },
+      {
+        "id": "salsichinhas-fofos",
+        "title": "Salsichinhas Fofos",
+        "posterUrl": "./covers/salsichinhas.png",
+        "manifestUrl": "https://d1ci1rpp02hez1.cloudfront.net/video_06/master.m3u8"
+      }
+    ]
   }
 ]
