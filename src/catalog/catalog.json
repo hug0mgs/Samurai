@@ -7,7 +7,7 @@
         "id": "amazonia-vista-do-alto",
         "legacyId": "video-03",
         "title": "Amazônia vista do alto",
-        "description": "Um timelapse de satélite acompanha as mudanças na floresta amazônica ao longo de décadas.",
+        "description": "Um timelapse revela décadas de mudanças na Amazônia.",
         "posterUrl": "./covers/v6-floresta.webp",
         "manifestUrl": "https://d1ci1rpp02hez1.cloudfront.net/video_08/master.m3u8"
       },
@@ -15,7 +15,7 @@
         "id": "por-dentro-do-dossel",
         "legacyId": "video-02",
         "title": "Por dentro do dossel",
-        "description": "Uma viagem em 3D pela copa da floresta amazônica, reconstruída com medições a laser.",
+        "description": "Explore em 3D a copa da floresta, reconstruída com laser.",
         "posterUrl": "./covers/v6-dossel.webp",
         "manifestUrl": "https://d1ci1rpp02hez1.cloudfront.net/video_07/master.m3u8"
       },
@@ -23,7 +23,7 @@
         "id": "os-caminhos-do-rio-amazonas",
         "legacyId": "video-01",
         "title": "Os caminhos do rio Amazonas",
-        "description": "Uma vista de satélite revela as curvas do Amazonas e os encontros com seus afluentes.",
+        "description": "Veja do espaço as curvas do Amazonas e seus afluentes.",
         "posterUrl": "./covers/v6-igarape.webp",
         "manifestUrl": "https://d1ci1rpp02hez1.cloudfront.net/video_09/master.m3u8"
       },
@@ -31,7 +31,7 @@
         "id": "chuva-sobre-as-folhas",
         "legacyId": "video-04",
         "title": "Chuva sobre as folhas",
-        "description": "Gotas de chuva em câmera lenta revelam o movimento da água sobre uma folha.",
+        "description": "Gotas de chuva sobre uma folha em câmera lenta.",
         "posterUrl": "./covers/v6-folhas.webp",
         "manifestUrl": "https://d1ci1rpp02hez1.cloudfront.net/video_10/master.m3u8"
       }
@@ -44,30 +44,30 @@
       {
         "id": "lancamento-da-artemis-ii",
         "title": "Lançamento da Artemis II",
-        "description": "Acompanhe a decolagem do foguete que levou astronautas em uma missão ao redor da Lua.",
+        "description": "A decolagem da Artemis II em uma missão ao redor da Lua.",
         "posterUrl": "./covers/lancamento-da-artemis-ii.jpg",
-        "manifestUrl": null
+        "manifestUrl": "https://d1ci1rpp02hez1.cloudfront.net/video_11/master.m3u8"
       },
       {
         "id": "pouso-do-perseverance-em-marte",
         "title": "Pouso do Perseverance em Marte",
-        "description": "Veja a descida e o pouso do rover, registrados pelas câmeras da própria missão.",
+        "description": "A descida e o pouso do rover pelas câmeras da missão.",
         "posterUrl": "./covers/pouso-do-perseverance-em-marte.jpg",
-        "manifestUrl": null
+        "manifestUrl": "https://d1ci1rpp02hez1.cloudfront.net/video_12/master.m3u8"
       },
       {
         "id": "como-o-james-webb-abre-o-painel-solar",
         "title": "Como o James Webb abre o painel solar",
-        "description": "Um teste em solo mostra a abertura do painel que fornece energia ao telescópio espacial.",
+        "description": "Um teste de abertura do painel solar do telescópio.",
         "posterUrl": "./covers/como-o-james-webb-abre-o-painel-solar.jpg",
-        "manifestUrl": null
+        "manifestUrl": "https://d1ci1rpp02hez1.cloudfront.net/video_13/master.m3u8"
       },
       {
         "id": "tres-erupcoes-solares",
         "title": "Três erupções solares",
-        "description": "O Observatório de Dinâmica Solar registra três erupções em imagens de luz ultravioleta.",
+        "description": "Três erupções solares registradas em luz ultravioleta.",
         "posterUrl": "./covers/tres-erupcoes-solares.jpg",
-        "manifestUrl": null
+        "manifestUrl": "https://d1ci1rpp02hez1.cloudfront.net/video_14/master.m3u8"
       }
     ]
   },
