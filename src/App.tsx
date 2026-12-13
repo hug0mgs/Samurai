@@ -10,7 +10,7 @@ const VideoPage = lazy(() => import('./VideoPage').then(module => ({ default: mo
 export function App() {
   const [query, setQuery] = useState('');
   const searchInput = useRef<HTMLInputElement>(null);
-  const [theme, setTheme] = useState<Theme>(() => document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
+  const [theme, setTheme] = useState<Theme>(() => document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
   const videoId = new URLSearchParams(window.location.search).get('video');
 
   useEffect(() => {
